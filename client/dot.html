@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dot Explosion</title>
+    <style>
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        height: 100%;
+        background: #f9f9f9;
+      }
+      canvas {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1;
+      }
+      #content {
+        display: none;
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        top: 50%;
+        transform: translateY(-50%);
+        font-family: "Segoe UI", sans-serif;
+        font-size: 2rem;
+        color: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="dotsCanvas"></canvas>
+    <div id="content">Welcome to My Website</div>
+
+    <script>
+      const canvas = document.getElementById("dotsCanvas");
+      const ctx = canvas.getContext("2d");
+
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      const NUM_DOTS = 100;
+      let dots = [];
+
+      function createDots() {
+        dots = Array.from({ length: NUM_DOTS }, () => {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 3 + 1.5;
+
+          return {
+            x: width / 2,
+            y: height / 2,
+            dx: Math.cos(angle) * speed,
+            dy: Math.sin(angle) * speed,
+            radius: Math.random() * 3 + 2,
+            color: `hsl(${Math.random() * 360}, 70%, 75%)`,
+            alpha: 1,
+          };
+        });
+      }
+
+      function drawDots() {
+        ctx.clearRect(0, 0, width, height);
+        dots.forEach((dot) => {
+          dot.x += dot.dx;
+          dot.y += dot.dy;
+          dot.alpha -= 0.01;
+
+          ctx.beginPath();
+          ctx.arc(dot.x, dot.y, dot.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `hsla(${dot.color
+            .match(/\d+/g)
+            .slice(0, 3)
+            .join(", ")}, ${dot.alpha})`;
+          ctx.fill();
+        });
+
+        dots = dots.filter((dot) => dot.alpha > 0);
+
+        if (dots.length > 0) {
+          requestAnimationFrame(drawDots);
+        } else {
+          // Show the main content after animation
+          document.getElementById("content").style.display = "block";
+        }
+      }
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      window.addEventListener("load", () => {
+        createDots();
+        drawDots();
+      });
+    </script>
+  </body>
+</html>

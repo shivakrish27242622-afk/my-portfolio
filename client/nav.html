@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+    body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  padding-bottom: 60px; /* Room for footer */
+  background-color: #f4f4f4;
+}
+
+.content {
+  padding: 30px;
+  text-align: center;
+}
+
+.footer-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background-color: #222;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 0;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.footer-nav button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.footer-nav button:hover {
+  color: #00bcd4;
+}
+
+</style>
+<body>
+  <div id="main-content" class="content">
+    <h1>Welcome to My Portfolio</h1>
+    <p>Select a section below to learn more about me.</p>
+  </div>
+
+  <footer class="footer-nav">
+    <button onclick="showPage('education')">Education</button>
+    <button onclick="showPage('projects')">Projects</button>
+    <button onclick="showPage('about')">About</button>
+    <button onclick="downloadResume()">Resume</button>
+  </footer>
+
+  <script src="script.js">
+    function showPage(page) {
+  const content = document.getElementById('main-content');
+
+  switch (page) {
+    case 'education':
+      content.innerHTML = `
+        <h1>Education</h1>
+        <p>B.Sc in Computer Science - XYZ University (2020-2024)</p>
+        <p>GPA: 3.8/4.0</p>
+      `;
+      break;
+
+    case 'projects':
+      content.innerHTML = `
+        <h1>Projects</h1>
+        <ul style="list-style: none; padding: 0;">
+          <li><strong>Portfolio Website</strong> – Built with HTML/CSS/JS</li>
+          <li><strong>Todo App</strong> – React-based SPA</li>
+          <li><strong>Weather App</strong> – Uses OpenWeather API</li>
+        </ul>
+      `;
+      break;
+
+    case 'about':
+      content.innerHTML = `
+        <h1>About Me</h1>
+        <p>I’m a passionate developer focused on building responsive web apps and intuitive user interfaces. I love JavaScript, open-source, and learning new tech.</p>
+      `;
+      break;
+
+    default:
+      content.innerHTML = `<h1>Page not found</h1>`;
+  }
+}
+
+function downloadResume() {
+  // Trigger resume download
+  const link = document.createElement('a');
+  link.href = 'resume.pdf'; // Make sure resume.pdf exists in your project folder
+  link.download = 'My_Resume.pdf';
+  link.click();
+}
+</script>
+</body>
+</html> 
+
